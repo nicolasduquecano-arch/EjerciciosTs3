@@ -79,7 +79,7 @@ class Cine {
 
     const cantidad = Number(prompt("Cantidad: "));
     if (isNaN(cantidad) || cantidad <= 0) {
-      console.log(" Cantidad inválida");
+      console.log(" Cantidad inválida o menor o igual a 0");
       return;
     }
 
@@ -87,10 +87,15 @@ class Cine {
 
     this.ventas.push({ peliculaId: id, horario, cantidad, total });
 
-    console.log(` Venta realizada → Total: $${total}`);
+    console.log(` Venta realizada → ${cantidad} boleta(s) → Total: $${total}`);
   }
 
   reporte() {
+    if (this.ventas.length === 0) {
+      console.log("No hay ventas registradas aún");
+      return;
+    }
+
     const total = this.ventas.reduce((acc, v) => acc + v.total, 0);
 
     console.log("\n Ventas:");
@@ -117,7 +122,7 @@ while (continuar) {
 
   const op = prompt("Opción: ");
 
-  // 🔥 VALIDACIÓN NUEVA
+  //  VALIDACIÓN NUEVA
   if (!op) {
     console.log("❌ Debes ingresar una opción");
     continue;

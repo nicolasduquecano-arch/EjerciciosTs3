@@ -31,6 +31,11 @@ class Hotel {
       return;
     }
 
+    if (noches <= 0) {
+      console.log("Error: Las noches deben ser mayor a 0");
+      return;
+    }
+
     const descuento = this.getDescuento(noches);
     const precio = this.precios[tipo] * noches * (1 - descuento);
 
@@ -41,6 +46,7 @@ class Hotel {
       precio,
       descuento
     });
+    console.log(`Reserva realizada: ${tipo} por ${noches} noche(s) → $${precio.toFixed(2)}`);
   }
 
   reporte() {
@@ -81,9 +87,17 @@ while (true) {
   }
 
   if (op === "1") {
-    const tipo = prompt("Tipo (economica/estandar/suite): ") as TipoHabitacion;
-    const noches = Number(prompt("Noches: "));
-    hotel.reservar(tipo, noches);
+    const tipoInput = prompt("Tipo (economica/estandar/suite): ");
+    if (tipoInput === "economica" || tipoInput === "estandar" || tipoInput === "suite") {
+      const noches = Number(prompt("Noches: "));
+      if (!isNaN(noches)) {
+        hotel.reservar(tipoInput, noches);
+      } else {
+        console.log("Error: Número de noches inválido");
+      }
+    } else {
+      console.log("Error: Tipo de habitación no válido");
+    }
   }
   else if (op === "2") {
     const r = hotel.reporte();

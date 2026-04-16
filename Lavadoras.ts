@@ -27,6 +27,11 @@ class Lavanderia {
   }
 
   alquilar(horas: number) {
+    if (horas <= 0) {
+      console.log("Error: Las horas deben ser mayor a 0");
+      return;
+    }
+
     // find: buscar un elemento en el array
     const lavadora = this.lavadoras.find(l => l.disponible);
 
@@ -46,11 +51,17 @@ class Lavanderia {
       horas,
       precio
     });
+    console.log(`Alquiler realizado: Lavadora ${lavadora.id} por ${horas}h → $${precio.toFixed(2)}`);
   }
 
   devolver(id: number) {
     const lavadora = this.lavadoras.find(l => l.id === id);
-    if (lavadora) lavadora.disponible = true;
+    if (lavadora) {
+      lavadora.disponible = true;
+      console.log(`Lavadora ${id} devuelta exitosamente`);
+    } else {
+      console.log(`Error: Lavadora con ID ${id} no encontrada`);
+    }
   }
 
   reporte() {
@@ -77,7 +88,7 @@ while (true) {
   const op = prompt("Opción: ");
 
   if (!op) {
-    console.log("Debes ingresar una opción");
+    console.log("❌ Debes ingresar una opción");
     continue;
   }
 
@@ -95,5 +106,5 @@ while (true) {
     console.log("Disponibles:", r.disponibles);
   }
   else if (op === "4") break;
-  else console.log("Opción no válida. Intenta con 1, 2, 3 o 4");
+  else console.log("❌ Opción no válida. Intenta con 1, 2, 3 o 4");
 }

@@ -29,7 +29,10 @@ class Cajero {
   }
 
   depositar(monto: number): void {
-    if (monto <= 0) return;
+    if (monto <= 0) {
+      console.log("Error: El monto debe ser mayor a 0");
+      return;
+    }
 
     // this: accede a los datos de la clase
     this.cuenta.saldo += monto;
@@ -103,21 +106,21 @@ function procesarOpcion(opcion: string) {
 
     case "2":
       const montoDeposito = prompt("¿Cuánto deseas depositar? $");
-      if (montoDeposito && !isNaN(Number(montoDeposito))) {
+      if (montoDeposito && !isNaN(Number(montoDeposito)) && Number(montoDeposito) > 0) {
         cajero.depositar(Number(montoDeposito));
         console.log(` Depósito de $${montoDeposito} realizado exitosamente`);
       } else {
-        console.log(" Monto inválido");
+        console.log(" Monto inválido o menor o igual a 0");
       }
       break;
 
     case "3":
       const montoRetiro = prompt("¿Cuánto deseas retirar? $");
-      if (montoRetiro && !isNaN(Number(montoRetiro))) {
+      if (montoRetiro && !isNaN(Number(montoRetiro)) && Number(montoRetiro) > 0) {
         cajero.retirar(Number(montoRetiro));
         console.log(` Retiro de $${montoRetiro} realizado exitosamente`);
       } else {
-        console.log(" Monto inválido");
+        console.log(" Monto inválido o menor o igual a 0");
       }
       break;
 
